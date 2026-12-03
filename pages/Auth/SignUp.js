@@ -1,12 +1,10 @@
-import {Builder, Browser, By} from 'selenium-webdriver';
+import {By} from 'selenium-webdriver';
+import {Base} from '../Base.js';
 
 
-class Base{
+class SignUp extends Base{
     constructor(){
-  
-             this.driver = new Builder()
-            .forBrowser(Browser.CHROME)
-            .build();
+      super();
 
             // locator
             this.registerLink = By.xpath("//a[@href='/register']");
@@ -19,15 +17,13 @@ class Base{
             this.registerBtn = By.id("register-button")
     }
 
-    async browserOpen(){
-       await this.driver.get("https://demowebshop.tricentis.com/");
-    }
-
     async registerShop(){
+      await this.waitForElement(this.registerLink);
       await this.driver.findElement(this.registerLink).click();
     }
 
     async enterGender(){
+      await this.waitForElement(this.Gender);
       await this.driver.findElement(this.Gender).click();
     }
 
@@ -43,7 +39,7 @@ class Base{
       await this.driver.findElement(this.Email).sendKeys("batch22@gmail.com");
     }
 
-   async enterPassword(){
+    async enterPassword(){
       await this.driver.findElement(this.Password).sendKeys("batch22");
     }
     async enterConfirmPassword(){
@@ -53,20 +49,6 @@ class Base{
     async enterSubmitBtn(){
        await this.driver.findElement(this.registerBtn).click();
     }
-
-    async browserClose(){
-       await this.driver.quit();
-    }
 }
 
-const result = new Base();
-   await result.browserOpen();
-   await result.registerShop();
-   await result.enterGender();
-   await result.enterFirstName();
-   await result.enterLastName();
-   await result.enterEmail();
-   await result.enterPassword();
-   await result.enterConfirmPassword();
-   await result.enterSubmitBtn();
-   await result.browserClose();
+export {SignUp};
