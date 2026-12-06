@@ -27,7 +27,7 @@ class Login extends Base{
     }
   
     async enterEmail(){
-      await this.driver.findElement(this.Email).sendKeys("batch22@gmail.com");
+      await this.driver.findElement(this.Email).sendKeys("batch22hfghgfghfgh2@gmail.com");
     }
 
     async enterPassword(){
