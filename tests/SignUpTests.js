@@ -1,4 +1,4 @@
-import {SignUp} from '../pages/SignUp.js';
+import {SignUp} from '../pages/Auth/SignUp.js';
 
 const register = new SignUp();
 await register.browserOpen();

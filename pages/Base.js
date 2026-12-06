@@ -18,6 +18,7 @@ class Base{
 
     async browserOpen(){
         await this.driver.get('https://demowebshop.tricentis.com');
+        await this.driver.manage().window().maximize();
     }
 
     async browserClosed(){
