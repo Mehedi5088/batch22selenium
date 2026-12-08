@@ -1,5 +1,5 @@
-import { By } from 'selenium-webdriver';
-import { Base } from './Base.js';
+import {By} from 'selenium-webdriver';
+import {Base} from '../Base.js';
 
 class SignUp extends Base {
     constructor() {
